@@ -1,0 +1,19 @@
+name: Unzip PostFlow
+on: [push]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o postflow.zip
+          shopt -s dotglob
+          cp -rf postflow/* .
+          rm -rf postflow postflow.zip .github/workflows/unzip.yml
+          git config user.name "PostFlow"
+          git config user.email "setup@postflow.app"
+          git add -A
+          git commit -m "Extract PostFlow app"
+          git push
